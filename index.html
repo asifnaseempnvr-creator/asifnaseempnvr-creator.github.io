@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#15803d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Fruit Shop Manager</title>
@@ -118,11 +118,11 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 
 /* ============ i18n ============ */
 const D = {
-en: { home:'Home', stock:'Stock', report:'Report', settings:'Settings', todaySales:"Today's sales", cmpY:'than yesterday', cmpP:'than previous period', more:'more', less:'less', same:'Same as yesterday', noPrev:'No sales to compare', cash:'Cash', online:'Online', expenses:'Expenses', income:'Other income', profit:'Profit', cashInHand:'Cash in hand today', itemsSold:'Items sold', last7:'Last 7 days', todayEntries:"Today's entries", noEntries:'No entries yet. Tap + to add.', sale:'Sale', purchase:'Purchase', expense:'Expense', incomeT:'Income', waste:'Waste', date:'Date', item:'Item', other:'Other', qty:'Quantity', price:'Price per unit', total:'Total amount', cost:'Total cost', payment:'Payment', note:'Note', save:'Save', saveAdd:'Save & add another', cancel:'Cancel', del:'Delete', category:'Category', inStock:'In stock', soldToday:'Sold today', lowStock:'Low stock', addItem:'+ Add item', editItem:'Edit item', newItem:'New item', name:'Name', unit:'Unit', lowAlert:'Low-stock alert at', curStock:'Current stock', shopName:'Shop name', language:'Language', backup:'Backup & restore', exportB:'Save backup file', importB:'Restore from backup file', backupHint:'Share to Google Drive or save to your phone folder.', backupDue:'Take a backup to keep your data safe', backupNow:'Backup', shareImg:'Share as image', csv:'Download CSV', today:'Today', yesterday:'Yesterday', d7:'7 days', month:'This month', custom:'Custom', from:'From', to:'To', salesT:'Sales', purchases:'Purchases', otherExp:'Other expenses', confirmDel:'Delete this entry?', saved:'Saved', negStock:'Saved. Note: stock is now below zero', wipe:'Erase all data', wipeQ:'Erase ALL data from this phone? This cannot be undone. Take a backup first.', restoreQ:'Replace current data with this backup?', entriesWord:'entries', restored:'Restored', badFile:'This is not a valid backup file', about:'How to install', aboutTxt:'Open in Chrome → menu (⋮) → "Add to Home screen" / "Install app". It then works fully offline.', memWarn:'Phone storage blocked — data will be lost on close! Use a normal browser tab.', neededItem:'Choose an item', neededQty:'Enter quantity', neededAmt:'Enter amount', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'Wasted / spoiled', stockVal:'Stock', soldQ:'Sold', mostSold:'Best sellers', expBy:'Expenses by type', repFor:'Report', noData:'No data for this period', hideItem:'Remove item', itemUsed:'Item has entries, so it is hidden from lists.', cats:{rent:'Rent',salary:'Salary',transport:'Transport',power:'Electricity',packing:'Packing',other:'Other'}, drive:'Tip: choose "Drive" in the share list to save to Google Drive.', shared:'Done', fileSaved:'File saved to Downloads', price0:'Set prices in the Stock tab for faster entry' },
-ml: { home:'ഹോം', stock:'സ്റ്റോക്ക്', report:'റിപ്പോർട്ട്', settings:'സെറ്റിംഗ്സ്', todaySales:'ഇന്നത്തെ വിൽപ്പന', cmpY:'ഇന്നലത്തേക്കാൾ', cmpP:'മുൻ കാലയളവിനേക്കാൾ', more:'കൂടുതൽ', less:'കുറവ്', same:'ഇന്നലത്തെ അതേ വിൽപ്പന', noPrev:'താരതമ്യം ചെയ്യാൻ വിൽപ്പന ഇല്ല', cash:'ക്യാഷ്', online:'ഓൺലൈൻ', expenses:'ചിലവ്', income:'മറ്റ് വരവ്', profit:'ലാഭം', cashInHand:'ഇന്ന് കയ്യിലുള്ള ക്യാഷ്', itemsSold:'വിറ്റ സാധനങ്ങൾ', last7:'കഴിഞ്ഞ 7 ദിവസം', todayEntries:'ഇന്നത്തെ എൻട്രികൾ', noEntries:'എൻട്രികൾ ഒന്നുമില്ല. + അമർത്തി ചേർക്കുക.', sale:'വിൽപ്പന', purchase:'വാങ്ങൽ', expense:'ചിലവ്', incomeT:'വരവ്', waste:'കേടായത്', date:'തീയതി', item:'സാധനം', other:'മറ്റുള്ളവ', qty:'അളവ്', price:'ഒരു യൂണിറ്റിന്റെ വില', total:'ആകെ തുക', cost:'ആകെ ചിലവ്', payment:'പേയ്മെന്റ്', note:'കുറിപ്പ്', save:'സേവ് ചെയ്യുക', saveAdd:'സേവ് ചെയ്ത് അടുത്തത്', cancel:'റദ്ദാക്കുക', del:'ഡിലീറ്റ്', category:'വിഭാഗം', inStock:'സ്റ്റോക്കിൽ', soldToday:'ഇന്ന് വിറ്റത്', lowStock:'സ്റ്റോക്ക് കുറവ്', addItem:'+ സാധനം ചേർക്കുക', editItem:'സാധനം എഡിറ്റ്', newItem:'പുതിയ സാധനം', name:'പേര്', unit:'യൂണിറ്റ്', lowAlert:'ഇത്രയിൽ കുറഞ്ഞാൽ അറിയിക്കുക', curStock:'ഇപ്പോഴത്തെ സ്റ്റോക്ക്', shopName:'കടയുടെ പേര്', language:'ഭാഷ', backup:'ബാക്കപ്പ് & റീസ്റ്റോർ', exportB:'ബാക്കപ്പ് ഫയൽ സേവ് ചെയ്യുക', importB:'ബാക്കപ്പ് ഫയലിൽ നിന്ന് റീസ്റ്റോർ', backupHint:'ഗൂഗിൾ ഡ്രൈവിലേക്കോ ഫോണിലെ ഫോൾഡറിലേക്കോ സേവ് ചെയ്യാം.', backupDue:'ഡാറ്റ സുരക്ഷിതമാക്കാൻ ബാക്കപ്പ് എടുക്കൂ', backupNow:'ബാക്കപ്പ്', shareImg:'ഇമേജായി ഷെയർ ചെയ്യുക', csv:'CSV ഡൗൺലോഡ്', today:'ഇന്ന്', yesterday:'ഇന്നലെ', d7:'7 ദിവസം', month:'ഈ മാസം', custom:'തിരഞ്ഞെടുക്കുക', from:'മുതൽ', to:'വരെ', salesT:'വിൽപ്പന', purchases:'വാങ്ങിയത്', otherExp:'മറ്റ് ചിലവുകൾ', confirmDel:'ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യട്ടെ?', saved:'സേവ് ചെയ്തു', negStock:'സേവ് ചെയ്തു. ശ്രദ്ധിക്കുക: സ്റ്റോക്ക് പൂജ്യത്തിൽ താഴെയായി', wipe:'എല്ലാ ഡാറ്റയും മായ്ക്കുക', wipeQ:'ഈ ഫോണിലെ എല്ലാ ഡാറ്റയും മായ്ക്കട്ടെ? തിരിച്ചെടുക്കാൻ പറ്റില്ല. ആദ്യം ബാക്കപ്പ് എടുക്കുക.', restoreQ:'ഈ ബാക്കപ്പ് ഉപയോഗിച്ച് ഇപ്പോഴത്തെ ഡാറ്റ മാറ്റിസ്ഥാപിക്കട്ടെ?', entriesWord:'എൻട്രികൾ', restored:'റീസ്റ്റോർ ചെയ്തു', badFile:'ഇത് ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല', about:'ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം', aboutTxt:'ക്രോമിൽ തുറക്കുക → മെനു (⋮) → "Add to Home screen" / "Install app". പിന്നീട് ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.', memWarn:'ഫോൺ സ്റ്റോറേജ് ലഭ്യമല്ല — ക്ലോസ് ചെയ്താൽ ഡാറ്റ പോകും! സാധാരണ ബ്രൗസർ ടാബിൽ തുറക്കുക.', neededItem:'സാധനം തിരഞ്ഞെടുക്കുക', neededQty:'അളവ് നൽകുക', neededAmt:'തുക നൽകുക', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'കേടായത് / നഷ്ടം', stockVal:'സ്റ്റോക്ക്', soldQ:'വിറ്റത്', mostSold:'കൂടുതൽ വിറ്റവ', expBy:'ചിലവ് വിഭാഗം തിരിച്ച്', repFor:'റിപ്പോർട്ട്', noData:'ഈ കാലയളവിൽ ഡാറ്റ ഇല്ല', hideItem:'സാധനം നീക്കം ചെയ്യുക', itemUsed:'ഈ സാധനത്തിന് എൻട്രികൾ ഉള്ളതിനാൽ ലിസ്റ്റിൽ നിന്ന് മറച്ചു.', cats:{rent:'വാടക',salary:'ശമ്പളം',transport:'വണ്ടിക്കൂലി',power:'കറണ്ട് ബിൽ',packing:'പാക്കിംഗ്',other:'മറ്റുള്ളവ'}, drive:'ടിപ്പ്: ഷെയർ ലിസ്റ്റിൽ "Drive" തിരഞ്ഞെടുത്താൽ ഗൂഗിൾ ഡ്രൈവിൽ സേവ് ആകും.', shared:'കഴിഞ്ഞു', fileSaved:'ഫയൽ ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു', price0:'വേഗത്തിൽ എൻട്രി ചെയ്യാൻ സ്റ്റോക്ക് ടാബിൽ വില സെറ്റ് ചെയ്യുക' }
+en: { home:'Home', stock:'Stock', report:'Report', settings:'Settings', todaySales:"Today's sales", cmpY:'than yesterday', cmpP:'than previous period', more:'more', less:'less', same:'Same as yesterday', noPrev:'No sales to compare', cash:'Cash', online:'Online', expenses:'Expenses', income:'Other income', profit:'Profit', cashInHand:'Cash in hand today', itemsSold:'Items sold', last7:'Last 7 days', todayEntries:"Today's entries", noEntries:'No entries yet. Tap + to add.', sale:'Sale', purchase:'Purchase', expense:'Expense', incomeT:'Income', waste:'Waste', date:'Date', item:'Item', other:'Other', qty:'Quantity', price:'Price per unit', total:'Total amount', cost:'Total cost', payment:'Payment', note:'Note', save:'Save', saveAdd:'Save & add another', cancel:'Cancel', del:'Delete', category:'Category', inStock:'In stock', soldToday:'Sold today', lowStock:'Low stock', addItem:'+ Add item', editItem:'Edit item', newItem:'New item', name:'Name', unit:'Unit', lowAlert:'Low-stock alert at', curStock:'Current stock', shopName:'Shop name', language:'Language', backup:'Backup & restore', exportB:'Save backup file', importB:'Restore from backup file', backupHint:'Share to Google Drive or save to your phone folder.', backupDue:'Take a backup to keep your data safe', backupNow:'Backup', shareImg:'Share as image', csv:'Download CSV', today:'Today', yesterday:'Yesterday', d7:'7 days', month:'This month', custom:'Custom', from:'From', to:'To', salesT:'Sales', purchases:'Purchases', otherExp:'Other expenses', confirmDel:'Delete this entry?', saved:'Saved', negStock:'Saved. Note: stock is now below zero', wipe:'Erase all data', wipeQ:'Erase ALL data from this phone? This cannot be undone. Take a backup first.', restoreQ:'Replace current data with this backup?', entriesWord:'entries', restored:'Restored', badFile:'This is not a valid backup file', about:'How to install', aboutTxt:'Open in Chrome → menu (⋮) → "Add to Home screen" / "Install app". It then works fully offline.', memWarn:'Phone storage blocked — data will be lost on close! Use a normal browser tab.', neededItem:'Choose an item', neededQty:'Enter quantity', neededAmt:'Enter amount', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'Wasted / spoiled', stockVal:'Stock', soldQ:'Sold', mostSold:'Best sellers', expBy:'Expenses by type', repFor:'Report', noData:'No data for this period', hideItem:'Remove item', itemUsed:'Item has entries, so it is hidden from lists.', cats:{rent:'Rent',salary:'Salary',transport:'Transport',power:'Electricity',packing:'Packing',setup:'Setup / starting cost',other:'Other'}, drive:'Tip: choose "Drive" in the share list to save to Google Drive.', shared:'Done', fileSaved:'File saved to Downloads', price0:'Set prices in the Stock tab for faster entry', split:'Cash + Online (split)', editEntry:'Edit entry', stockCost:'Purchase cost of the stock you add (₹, optional)', costHint:'Only when you increase stock. It is counted as a purchase expense.', openStock:'Stock added', edit:'Edit', entriesList:'All entries', splitErr:'Cash + Online must add up to the total amount' },
+ml: { home:'ഹോം', stock:'സ്റ്റോക്ക്', report:'റിപ്പോർട്ട്', settings:'സെറ്റിംഗ്സ്', todaySales:'ഇന്നത്തെ വിൽപ്പന', cmpY:'ഇന്നലത്തേക്കാൾ', cmpP:'മുൻ കാലയളവിനേക്കാൾ', more:'കൂടുതൽ', less:'കുറവ്', same:'ഇന്നലത്തെ അതേ വിൽപ്പന', noPrev:'താരതമ്യം ചെയ്യാൻ വിൽപ്പന ഇല്ല', cash:'ക്യാഷ്', online:'ഓൺലൈൻ', expenses:'ചിലവ്', income:'മറ്റ് വരവ്', profit:'ലാഭം', cashInHand:'ഇന്ന് കയ്യിലുള്ള ക്യാഷ്', itemsSold:'വിറ്റ സാധനങ്ങൾ', last7:'കഴിഞ്ഞ 7 ദിവസം', todayEntries:'ഇന്നത്തെ എൻട്രികൾ', noEntries:'എൻട്രികൾ ഒന്നുമില്ല. + അമർത്തി ചേർക്കുക.', sale:'വിൽപ്പന', purchase:'വാങ്ങൽ', expense:'ചിലവ്', incomeT:'വരവ്', waste:'കേടായത്', date:'തീയതി', item:'സാധനം', other:'മറ്റുള്ളവ', qty:'അളവ്', price:'ഒരു യൂണിറ്റിന്റെ വില', total:'ആകെ തുക', cost:'ആകെ ചിലവ്', payment:'പേയ്മെന്റ്', note:'കുറിപ്പ്', save:'സേവ് ചെയ്യുക', saveAdd:'സേവ് ചെയ്ത് അടുത്തത്', cancel:'റദ്ദാക്കുക', del:'ഡിലീറ്റ്', category:'വിഭാഗം', inStock:'സ്റ്റോക്കിൽ', soldToday:'ഇന്ന് വിറ്റത്', lowStock:'സ്റ്റോക്ക് കുറവ്', addItem:'+ സാധനം ചേർക്കുക', editItem:'സാധനം എഡിറ്റ്', newItem:'പുതിയ സാധനം', name:'പേര്', unit:'യൂണിറ്റ്', lowAlert:'ഇത്രയിൽ കുറഞ്ഞാൽ അറിയിക്കുക', curStock:'ഇപ്പോഴത്തെ സ്റ്റോക്ക്', shopName:'കടയുടെ പേര്', language:'ഭാഷ', backup:'ബാക്കപ്പ് & റീസ്റ്റോർ', exportB:'ബാക്കപ്പ് ഫയൽ സേവ് ചെയ്യുക', importB:'ബാക്കപ്പ് ഫയലിൽ നിന്ന് റീസ്റ്റോർ', backupHint:'ഗൂഗിൾ ഡ്രൈവിലേക്കോ ഫോണിലെ ഫോൾഡറിലേക്കോ സേവ് ചെയ്യാം.', backupDue:'ഡാറ്റ സുരക്ഷിതമാക്കാൻ ബാക്കപ്പ് എടുക്കൂ', backupNow:'ബാക്കപ്പ്', shareImg:'ഇമേജായി ഷെയർ ചെയ്യുക', csv:'CSV ഡൗൺലോഡ്', today:'ഇന്ന്', yesterday:'ഇന്നലെ', d7:'7 ദിവസം', month:'ഈ മാസം', custom:'തിരഞ്ഞെടുക്കുക', from:'മുതൽ', to:'വരെ', salesT:'വിൽപ്പന', purchases:'വാങ്ങിയത്', otherExp:'മറ്റ് ചിലവുകൾ', confirmDel:'ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യട്ടെ?', saved:'സേവ് ചെയ്തു', negStock:'സേവ് ചെയ്തു. ശ്രദ്ധിക്കുക: സ്റ്റോക്ക് പൂജ്യത്തിൽ താഴെയായി', wipe:'എല്ലാ ഡാറ്റയും മായ്ക്കുക', wipeQ:'ഈ ഫോണിലെ എല്ലാ ഡാറ്റയും മായ്ക്കട്ടെ? തിരിച്ചെടുക്കാൻ പറ്റില്ല. ആദ്യം ബാക്കപ്പ് എടുക്കുക.', restoreQ:'ഈ ബാക്കപ്പ് ഉപയോഗിച്ച് ഇപ്പോഴത്തെ ഡാറ്റ മാറ്റിസ്ഥാപിക്കട്ടെ?', entriesWord:'എൻട്രികൾ', restored:'റീസ്റ്റോർ ചെയ്തു', badFile:'ഇത് ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല', about:'ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം', aboutTxt:'ക്രോമിൽ തുറക്കുക → മെനു (⋮) → "Add to Home screen" / "Install app". പിന്നീട് ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.', memWarn:'ഫോൺ സ്റ്റോറേജ് ലഭ്യമല്ല — ക്ലോസ് ചെയ്താൽ ഡാറ്റ പോകും! സാധാരണ ബ്രൗസർ ടാബിൽ തുറക്കുക.', neededItem:'സാധനം തിരഞ്ഞെടുക്കുക', neededQty:'അളവ് നൽകുക', neededAmt:'തുക നൽകുക', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'കേടായത് / നഷ്ടം', stockVal:'സ്റ്റോക്ക്', soldQ:'വിറ്റത്', mostSold:'കൂടുതൽ വിറ്റവ', expBy:'ചിലവ് വിഭാഗം തിരിച്ച്', repFor:'റിപ്പോർട്ട്', noData:'ഈ കാലയളവിൽ ഡാറ്റ ഇല്ല', hideItem:'സാധനം നീക്കം ചെയ്യുക', itemUsed:'ഈ സാധനത്തിന് എൻട്രികൾ ഉള്ളതിനാൽ ലിസ്റ്റിൽ നിന്ന് മറച്ചു.', cats:{rent:'വാടക',salary:'ശമ്പളം',transport:'വണ്ടിക്കൂലി',power:'കറണ്ട് ബിൽ',packing:'പാക്കിംഗ്',setup:'ആരംഭ ചിലവ് (സെറ്റപ്പ്)',other:'മറ്റുള്ളവ'}, drive:'ടിപ്പ്: ഷെയർ ലിസ്റ്റിൽ "Drive" തിരഞ്ഞെടുത്താൽ ഗൂഗിൾ ഡ്രൈവിൽ സേവ് ആകും.', shared:'കഴിഞ്ഞു', fileSaved:'ഫയൽ ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു', price0:'വേഗത്തിൽ എൻട്രി ചെയ്യാൻ സ്റ്റോക്ക് ടാബിൽ വില സെറ്റ് ചെയ്യുക', split:'ക്യാഷ് + ഓൺലൈൻ (രണ്ടും)', editEntry:'എൻട്രി എഡിറ്റ്', stockCost:'ചേർക്കുന്ന സ്റ്റോക്കിൻ്റെ വാങ്ങിയ തുക (₹, ഓപ്ഷണൽ)', costHint:'സ്റ്റോക്ക് കൂട്ടുമ്പോൾ മാത്രം. ഇത് വാങ്ങൽ ചിലവായി കണക്കിൽ വരും.', openStock:'സ്റ്റോക്ക് ചേർത്തത്', edit:'എഡിറ്റ്', entriesList:'എല്ലാ എൻട്രികളും', splitErr:'ക്യാഷും ഓൺലൈനും ചേർത്താൽ ആകെ തുക വരണം' }
 };
 const t = k => (D[S.lang] && D[S.lang][k]) || D.en[k] || k;
-const CATS = ['rent','salary','transport','power','packing','other'];
+const CATS = ['rent','salary','transport','power','packing','setup','other'];
 const catName = c => (D[S.lang].cats && D[S.lang].cats[c]) || D.en.cats[c] || c;
 
 /* ============ Helpers ============ */
@@ -155,18 +155,20 @@ function stockOf(it) {
   }
   return Math.round(q * 1000) / 1000;
 }
+function splitOf(x) { const a = +x.amount || 0; if (x.pay === 'split') return { c: +x.cash || 0, o: +x.online || 0 }; return x.pay === 'online' ? { c: 0, o: a } : { c: a, o: 0 }; }
+function payText(x) { if (x.pay === 'split') return t('cash') + ' ' + money(x.cash) + ' + ' + t('online') + ' ' + money(x.online); return x.pay === 'online' ? t('online') : t('cash'); }
 function stats(from, to) {
   const o = { sales: 0, cash: 0, online: 0, purchase: 0, expense: 0, income: 0, cashNet: 0, count: 0, items: {}, exp: {}, waste: {} };
   for (const x of S.tx) {
     if (x.date < from || x.date > to) continue;
     o.count++;
-    const a = +x.amount || 0, cash = x.pay !== 'online';
+    const a = +x.amount || 0, pm = splitOf(x);
     if (x.type === 'sale') {
-      o.sales += a; if (cash) { o.cash += a; o.cashNet += a; } else o.online += a;
+      o.sales += a; o.cash += pm.c; o.online += pm.o; o.cashNet += pm.c;
       if (x.itemId) { const k = o.items[x.itemId] || (o.items[x.itemId] = { id: x.itemId, qty: 0, amt: 0 }); k.qty += +x.qty; k.amt += a; }
-    } else if (x.type === 'income') { o.income += a; if (cash) o.cashNet += a; }
-    else if (x.type === 'purchase') { o.purchase += a; if (cash) o.cashNet -= a; o.exp.purchase = (o.exp.purchase || 0) + a; }
-    else if (x.type === 'expense') { o.expense += a; if (cash) o.cashNet -= a; const c = x.cat || 'other'; o.exp[c] = (o.exp[c] || 0) + a; }
+    } else if (x.type === 'income') { o.income += a; o.cashNet += pm.c; }
+    else if (x.type === 'purchase') { o.purchase += a; o.cashNet -= pm.c; o.exp.purchase = (o.exp.purchase || 0) + a; }
+    else if (x.type === 'expense') { o.expense += a; o.cashNet -= pm.c; const c = x.cat || 'other'; o.exp[c] = (o.exp[c] || 0) + a; }
     else if (x.type === 'waste' && x.itemId) { o.waste[x.itemId] = (o.waste[x.itemId] || 0) + (+x.qty); }
   }
   o.spend = o.purchase + o.expense;
@@ -226,7 +228,7 @@ function entryRow(x) {
   const title = x.type === 'expense' ? catName(x.cat || 'other') : it ? it.name : (x.note || t(x.type === 'income' ? 'incomeT' : 'other'));
   let sub = [];
   if (x.type === 'purchase' || x.type === 'sale' || x.type === 'waste') { if (it && x.qty) sub.push(num(x.qty) + ' ' + it.unit); }
-  if (x.type !== 'waste') sub.push(x.pay === 'online' ? t('online') : t('cash'));
+  if (x.type !== 'waste') sub.push(payText(x));
   sub.push(x.time || '');
   if (x.note && (it || x.type === 'expense')) sub.push(x.note);
   const sign = x.type === 'sale' || x.type === 'income' ? 'p' : x.type === 'waste' ? 'z' : 'n';
@@ -309,6 +311,8 @@ function vReport() {
   if (sold.length) h += `<div class="card"><div class="h">${t('itemsSold')}</div><table class="tbl">${sold.map(s => { const it = itemById(s.id) || { name: '?', unit: '' }; return `<tr><td>${esc(it.name)}</td><td>${num(s.qty)} ${esc(it.unit)}</td><td><b>${money(s.amt)}</b></td></tr>`; }).join('')}</table></div>`;
   const ex = Object.entries(st.exp).sort((x, y) => y[1] - x[1]);
   if (ex.length) h += `<div class="card"><div class="h">${t('expBy')}</div><table class="tbl">${ex.map(([k, v]) => `<tr><td>${k === 'purchase' ? t('purchases') : esc(catName(k))}</td><td></td><td><b>${money(v)}</b></td></tr>`).join('')}</table></div>`;
+  const list = S.tx.filter(x => x.date >= from && x.date <= to).sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
+  if (list.length) { let last = ''; h += `<div class="card"><div class="h">${t('entriesList')} (${list.length})</div>`; list.forEach(x => { if (x.date !== last) { last = x.date; h += `<div class="note" style="margin:12px 0 0;font-weight:700;color:var(--g)">${dLabel(x.date)}</div>`; } h += entryRow(x); }); h += '</div>'; }
   if (!st.count) h += `<div class="card"><div class="empty">${t('noData')}</div></div>`;
   h += `<button class="btn" data-act="shareimg">🖼️ ${t('shareImg')}</button><button class="btn sec" data-act="csv">📄 ${t('csv')}</button>`;
   return h;
@@ -326,24 +330,26 @@ function vMore() {
 }
 
 /* ============ Sheets ============ */
-function openSheet(html) { $('#root').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" id="sheet"><div class="grab"></div>${html}</div></div>`; }
-function closeSheet() { $('#root').innerHTML = ''; F = null; }
+let sheetPushed = false;
+function openSheet(html) { if (!sheetPushed) { sheetPushed = true; try { history.pushState({ sheet: 1, v: view }, ''); } catch (e) {} } $('#root').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" id="sheet"><div class="grab"></div>${html}</div></div>`; }
+function closeSheet(fromPop) { $('#root').innerHTML = ''; F = null; if (sheetPushed) { sheetPushed = false; if (!fromPop) { try { history.back(); } catch (e) {} } } }
 function confirmBox(msg, yesLabel, cb, red) { CONFIRM = cb; openSheet(`<h3>${esc(msg)}</h3><button class="btn ${red ? 'red' : ''}" data-act="yes">${esc(yesLabel)}</button><button class="btn sec" data-act="close">${t('cancel')}</button>`); }
 let CONFIRM = null;
 
 /* ---- entry form ---- */
 let F = null;
-function newForm(type) { return { type, date: todayStr(), itemId: '', qty: '', price: '', amount: '', pay: 'cash', cat: 'transport', note: '', err: '' }; }
+function newForm(type) { return { type, date: todayStr(), itemId: '', qty: '', price: '', amount: '', pay: 'cash', cashAmt: '', onlineAmt: '', cat: 'transport', note: '', err: '' }; }
 function sync() {
   if (!F) return;
   const g = id => { const e = document.getElementById(id); return e ? e.value : null; };
   const d = g('f_date'), q = g('f_qty'), p = g('f_price'), a = g('f_amt'), n = g('f_note');
+  const cs = g('f_cash'), on = g('f_online'); if (cs !== null) F.cashAmt = cs; if (on !== null) F.onlineAmt = on;
   if (d) F.date = d; if (q !== null) F.qty = q; if (p !== null) F.price = p; if (a !== null) F.amount = a; if (n !== null) F.note = n;
 }
 function entryHTML() {
   const T = F.type, items = visItems(), it = itemById(F.itemId);
   const types = [['sale', 's'], ['purchase', 'p'], ['expense', 'e'], ['income', 'i'], ['waste', 'w']];
-  let h = `<div class="seg">${types.map(([k, c]) => `<button class="pill ${c} ${T === k ? 'on' : ''}" data-act="etype" data-type="${k}">${TYPE_ICON[k]} ${t(k === 'income' ? 'incomeT' : k)}</button>`).join('')}</div>`;
+  let h = F.editId ? `<h3>✏️ ${t('editEntry')} · ${TYPE_ICON[T]} ${t(T === 'income' ? 'incomeT' : T)}</h3>` : `<div class="seg">${types.map(([k, c]) => `<button class="pill ${c} ${T === k ? 'on' : ''}" data-act="etype" data-type="${k}">${TYPE_ICON[k]} ${t(k === 'income' ? 'incomeT' : k)}</button>`).join('')}</div>`;
   h += `<label class="f" style="margin-top:0">${t('date')}</label><input class="in" type="date" id="f_date" value="${F.date}">`;
   if (T === 'sale' || T === 'purchase' || T === 'waste') {
     h += `<label class="f">${t('item')}</label><div class="seg" style="flex-wrap:wrap;overflow:visible">${items.map(i => `<button class="pill ${F.itemId === i.id ? 'on' : ''}" data-act="pick" data-id="${i.id}">${esc(i.name)}</button>`).join('')}${T === 'sale' ? `<button class="pill ${F.itemId === '' ? 'on' : ''}" data-act="pick" data-id="">${t('other')}</button>` : ''}</div>`;
@@ -355,27 +361,37 @@ function entryHTML() {
   }
   if (T === 'expense') h += `<label class="f">${t('category')}</label><div class="seg" style="flex-wrap:wrap;overflow:visible">${CATS.map(c => `<button class="pill ${F.cat === c ? 'on' : ''}" data-act="cat" data-c="${c}">${catName(c)}</button>`).join('')}</div>`;
   if (T !== 'waste') h += `<label class="f">${t(T === 'purchase' ? 'cost' : 'total')} (₹)</label><input class="in" id="f_amt" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.amount)}" placeholder="0" style="font-size:22px;font-weight:700">`;
-  if (T !== 'waste') h += `<label class="f">${t('payment')}</label><div class="two"><button class="pill ${F.pay === 'cash' ? 'on' : ''}" data-act="pay" data-p="cash" style="text-align:center">💵 ${t('cash')}</button><button class="pill ${F.pay === 'online' ? 'on' : ''}" data-act="pay" data-p="online" style="text-align:center">📱 ${t('online')}</button></div>`;
+  if (T !== 'waste') {
+    h += `<label class="f">${t('payment')}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="pill ${F.pay === 'cash' ? 'on' : ''}" data-act="pay" data-p="cash" style="text-align:center">💵 ${t('cash')}</button><button class="pill ${F.pay === 'online' ? 'on' : ''}" data-act="pay" data-p="online" style="text-align:center">📱 ${t('online')}</button><button class="pill ${F.pay === 'split' ? 'on' : ''}" data-act="pay" data-p="split" style="text-align:center;grid-column:1/3">➗ ${t('split')}</button></div>`;
+    if (F.pay === 'split') h += `<div class="two" style="margin-top:8px"><div><label class="f" style="margin-top:0">💵 ${t('cash')} (₹)</label><input class="in" id="f_cash" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.cashAmt)}" placeholder="0"></div><div><label class="f" style="margin-top:0">📱 ${t('online')} (₹)</label><input class="in" id="f_online" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.onlineAmt)}" placeholder="0"></div></div>`;
+  }
   h += `<label class="f">${t('note')}</label><input class="in" id="f_note" value="${esc(F.note)}" style="font-size:15px">`;
-  h += `<div class="err" id="f_err">${esc(F.err)}</div><button class="btn" data-act="saveE">${t('save')}</button><button class="btn sec" data-act="saveEN">${t('saveAdd')}</button>`;
+  h += `<div class="err" id="f_err">${esc(F.err)}</div><button class="btn" data-act="saveE">${t('save')}</button>${F.editId ? '' : `<button class="btn sec" data-act="saveEN">${t('saveAdd')}</button>`}`;
   return h;
 }
 function showEntry() { openSheet(entryHTML()); wireEntry(); }
 function wireEntry() {
-  const q = $('#f_qty'), p = $('#f_price'), a = $('#f_amt');
-  const calc = () => { if (F.type === 'sale' && q && p && a) { const v = (+q.value) * (+p.value); if (v > 0) a.value = r2(v); } };
-  if (q) q.oninput = calc; if (p) p.oninput = calc;
+  const q = $('#f_qty'), p = $('#f_price'), a = $('#f_amt'), c = $('#f_cash'), o = $('#f_online');
+  const tot = () => +(a && a.value) || 0;
+  const fromTotal = () => { if (c && o && c.value !== '' && tot() > 0) o.value = r2(tot() - (+c.value)); };
+  const calc = () => { if (F.type === 'sale' && q && p && a) { const v = (+q.value) * (+p.value); if (v > 0) { a.value = r2(v); fromTotal(); } } };
+  if (q) q.oninput = calc; if (p) p.oninput = calc; if (a) a.oninput = fromTotal;
+  if (c) c.oninput = () => { if (tot() > 0) o.value = r2(tot() - (+c.value)); };
+  if (o) o.oninput = () => { if (tot() > 0) c.value = r2(tot() - (+o.value)); };
 }
 function saveEntry(again) {
   sync();
-  const T = F.type, it = itemById(F.itemId), qty = +F.qty || 0, amt = +F.amount || 0;
+  const T = F.type, it = itemById(F.itemId), qty = +F.qty || 0; let amt = +F.amount || 0;
+  const split = T !== 'waste' && F.pay === 'split', cashAmt = split ? (+F.cashAmt || 0) : 0, onlineAmt = split ? (+F.onlineAmt || 0) : 0;
+  if (split && !amt) amt = cashAmt + onlineAmt;
   let err = '';
   if ((T === 'purchase' || T === 'waste') && !it) err = t('neededItem');
   else if ((T === 'purchase' || T === 'waste' || (T === 'sale' && it)) && qty <= 0) err = t('neededQty');
   else if (T !== 'waste' && amt <= 0) err = t('neededAmt');
+  else if (split && (cashAmt < 0 || onlineAmt < 0 || Math.abs(cashAmt + onlineAmt - amt) > 0.01)) err = t('splitErr');
   if (err) { F.err = err; $('#f_err').textContent = err; return; }
-  const x = { id: uid(), date: F.date || todayStr(), time: nowTime(), type: T, itemId: it ? it.id : '', qty: it ? qty : 0, amount: T === 'waste' ? 0 : r2(amt), pay: T === 'waste' ? '' : F.pay, cat: T === 'expense' ? F.cat : '', note: F.note.trim(), created: Date.now() };
-  S.tx.push(x);
+  const x = { id: uid(), date: F.date || todayStr(), time: nowTime(), type: T, itemId: it ? it.id : '', qty: it ? qty : 0, amount: T === 'waste' ? 0 : r2(amt), pay: T === 'waste' ? '' : F.pay, cash: split ? r2(cashAmt) : 0, online: split ? r2(onlineAmt) : 0, cat: T === 'expense' ? F.cat : '', note: F.note.trim(), created: Date.now() };
+  if (F.editId) { const k = S.tx.findIndex(z => z.id === F.editId); if (k >= 0) { x.id = F.editId; x.time = S.tx[k].time; x.created = S.tx[k].created; S.tx[k] = x; } else S.tx.push(x); } else S.tx.push(x);
   if (it && T === 'sale' && +F.price > 0 && +F.price !== +it.price && !it._asked) { /* keep item price manual */ }
   save();
   const neg = it && (T === 'sale' || T === 'waste') && stockOf(it) < 0;
@@ -389,13 +405,15 @@ function saveEntry(again) {
 let IF = null;
 function itemSheet(id) {
   const it = id ? itemById(id) : null;
-  IF = { id: id || '', unit: it ? it.unit : 'kg' };
+  IF = { id: id || '', unit: it ? it.unit : 'kg', pay: 'cash' };
   const units = ['kg', 'pcs', 'dozen', 'box'];
   openSheet(`<h3>${t(it ? 'editItem' : 'newItem')}</h3>
    <label class="f" style="margin-top:0">${t('name')}</label><input class="in" id="i_name" value="${esc(it ? it.name : '')}">
    <label class="f">${t('unit')}</label><div class="seg" style="margin:0">${units.map(u => `<button class="pill ${IF.unit === u ? 'on' : ''}" data-act="unit" data-u="${u}">${u}</button>`).join('')}</div>
    <div class="two"><div><label class="f">${t('price')} (₹)</label><input class="in" id="i_price" type="number" inputmode="decimal" step="any" min="0" value="${it ? it.price || '' : ''}"></div>
    <div><label class="f">${t('curStock')}</label><input class="in" id="i_stock" type="number" inputmode="decimal" step="any" value="${it ? stockOf(it) : ''}"></div></div>
+   <label class="f">${t('stockCost')}</label><input class="in" id="i_cost" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><div class="note">${t('costHint')}</div>
+   <div class="two" style="margin-top:8px"><button class="pill on" data-act="ipay" data-p="cash" style="text-align:center">💵 ${t('cash')}</button><button class="pill" data-act="ipay" data-p="online" style="text-align:center">📱 ${t('online')}</button></div>
    <label class="f">${t('lowAlert')}</label><input class="in" id="i_low" type="number" inputmode="decimal" step="any" min="0" value="${it ? it.low : 5}">
    <div class="err" id="i_err"></div>
    <button class="btn" data-act="saveItem">${t('save')}</button>${it ? `<button class="btn sec" data-act="delItem" style="color:var(--r)">${t('hideItem')}</button>` : ''}`);
@@ -407,7 +425,9 @@ function saveItem() {
   let it = IF.id ? itemById(IF.id) : null;
   if (!it) { it = { id: uid(), name, unit: IF.unit, price, opening: 0, low, hidden: false }; S.items.push(it); }
   Object.assign(it, { name, unit: IF.unit, price, low });
-  it.opening = 0; it.opening = Math.round((want - stockOf(it)) * 1000) / 1000;
+  const cost = +$('#i_cost').value || 0, delta = Math.round((want - stockOf(it)) * 1000) / 1000;
+  if (cost > 0 && delta > 0) S.tx.push({ id: uid(), date: todayStr(), time: nowTime(), type: 'purchase', itemId: it.id, qty: delta, amount: r2(cost), pay: IF.pay, cash: 0, online: 0, cat: '', note: t('openStock'), created: Date.now() });
+  else it.opening = Math.round(((+it.opening || 0) + delta) * 1000) / 1000;
   save(); closeSheet(); render(); toast('✓ ' + t('saved'));
 }
 
@@ -441,9 +461,9 @@ function importFile(f) {
 async function doCSV() {
   const [from, to] = repDates();
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const rows = [['Date', 'Time', 'Type', 'Item', 'Qty', 'Unit', 'Amount', 'Payment', 'Category', 'Note']];
+  const rows = [['Date', 'Time', 'Type', 'Item', 'Qty', 'Unit', 'Amount', 'Cash', 'Online', 'Category', 'Note']];
   S.tx.filter(x => x.date >= from && x.date <= to).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(x => {
-    const it = itemById(x.itemId); rows.push([x.date, x.time, x.type, it ? it.name : '', x.qty || '', it ? it.unit : '', x.amount, x.pay, x.cat, x.note]);
+    const it = itemById(x.itemId); rows.push([x.date, x.time, x.type, it ? it.name : '', x.qty || '', it ? it.unit : '', x.amount, splitOf(x).c, splitOf(x).o, x.cat, x.note]);
   });
   const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
   const r = await shareOrDownload(blob, 'fruitshop-' + from + '_' + to + '.csv', 'text/csv', 'Fruit shop data');
@@ -506,7 +526,7 @@ async function shareImage() {
 
 /* ============ Events ============ */
 const A = {
-  nav: d => { view = d.v; render(); window.scrollTo(0, 0); },
+  nav: d => { if (view !== d.v) { try { history.pushState({ v: d.v }, ''); } catch (e) {} } view = d.v; render(); window.scrollTo(0, 0); },
   add: d => { F = newForm(d.type); showEntry(); },
   etype: d => { sync(); F.type = d.type; F.err = ''; F.itemId = ''; F.qty = F.price = F.amount = ''; showEntry(); },
   pick: d => { sync(); F.itemId = d.id; const it = itemById(d.id); if (F.type === 'sale' && it) { F.price = it.price ? String(it.price) : ''; F.amount = F.qty && it.price ? String(r2(+F.qty * it.price)) : F.amount; } F.err = ''; showEntry(); },
@@ -516,14 +536,20 @@ const A = {
   close: () => closeSheet(), scrim: (d, e) => { if (e.target.classList.contains('scrim')) closeSheet(); },
   tx: d => {
     const x = S.tx.find(z => z.id === d.id); if (!x) return; const it = itemById(x.itemId);
-    openSheet(`<h3>${TYPE_ICON[x.type]} ${t(x.type === 'income' ? 'incomeT' : x.type)}</h3><div class="note" style="font-size:15px;color:var(--ink);line-height:1.8">${dLabel(x.date)} · ${esc(x.time || '')}<br>${it ? esc(it.name) + ' — ' + num(x.qty) + ' ' + esc(it.unit) + '<br>' : ''}${x.type === 'expense' ? esc(catName(x.cat)) + '<br>' : ''}${x.type !== 'waste' ? '<b>' + money(x.amount) + '</b> · ' + (x.pay === 'online' ? t('online') : t('cash')) : ''}${x.note ? '<br>' + esc(x.note) : ''}</div>
-     <button class="btn red" data-act="delTx" data-id="${x.id}">${t('del')}</button><button class="btn sec" data-act="close">${t('cancel')}</button>`);
+    openSheet(`<h3>${TYPE_ICON[x.type]} ${t(x.type === 'income' ? 'incomeT' : x.type)}</h3><div class="note" style="font-size:15px;color:var(--ink);line-height:1.8">${dLabel(x.date)} · ${esc(x.time || '')}<br>${it ? esc(it.name) + ' — ' + num(x.qty) + ' ' + esc(it.unit) + '<br>' : ''}${x.type === 'expense' ? esc(catName(x.cat)) + '<br>' : ''}${x.type !== 'waste' ? '<b>' + money(x.amount) + '</b> · ' + payText(x) : ''}${x.note ? '<br>' + esc(x.note) : ''}</div>
+     <button class="btn" data-act="editTx" data-id="${x.id}">✏️ ${t('edit')}</button><button class="btn red" data-act="delTx" data-id="${x.id}">${t('del')}</button><button class="btn sec" data-act="close">${t('cancel')}</button>`);
+  },
+  editTx: d => {
+    const x = S.tx.find(z => z.id === d.id); if (!x) return;
+    F = { type: x.type, date: x.date, itemId: x.itemId || '', qty: x.qty ? String(x.qty) : '', price: x.type === 'sale' && x.qty ? String(r2(x.amount / x.qty)) : '', amount: x.type === 'waste' ? '' : String(x.amount || ''), pay: x.pay || 'cash', cashAmt: x.pay === 'split' ? String(x.cash) : '', onlineAmt: x.pay === 'split' ? String(x.online) : '', cat: x.cat || 'transport', note: x.note || '', err: '', editId: x.id };
+    showEntry();
   },
   delTx: d => confirmBox(t('confirmDel'), t('del'), () => { S.tx = S.tx.filter(z => z.id !== d.id); save(); closeSheet(); render(); toast('✓'); }, true),
   yes: () => { const f = CONFIRM; CONFIRM = null; if (f) f(); },
   item: d => itemSheet(d.id), newitem: () => itemSheet(''),
   unit: d => { IF.unit = d.u; document.querySelectorAll('[data-act=unit]').forEach(b => b.classList.toggle('on', b.dataset.u === d.u)); },
   saveItem: () => saveItem(),
+  ipay: d => { IF.pay = d.p; document.querySelectorAll('[data-act=ipay]').forEach(b => b.classList.toggle('on', b.dataset.p === d.p)); },
   delItem: () => { const it = itemById(IF.id); if (!it) return; const used = S.tx.some(x => x.itemId === it.id); if (used) { it.hidden = true; toast(t('itemUsed')); } else S.items = S.items.filter(z => z.id !== it.id); save(); closeSheet(); render(); },
   range: d => { R.range = d.r; render(); },
   shareimg: () => shareImage(), csv: () => doCSV(), export: () => doExport(), import: () => $('#file').click(),
@@ -536,6 +562,11 @@ document.addEventListener('click', e => {
 });
 $('#file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
 
+try { history.replaceState({ v: 'home' }, ''); } catch (e) {}
+window.addEventListener('popstate', e => {
+  if (sheetPushed) { closeSheet(true); return; }
+  view = (e.state && e.state.v) || 'home'; render(); window.scrollTo(0, 0);
+});
 render();
 setInterval(() => { if (!$('#root').firstChild && view === 'home') render(); }, 60000);
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
