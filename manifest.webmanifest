@@ -1,0 +1,15 @@
+{
+  "name": "Fruit Shop Manager",
+  "short_name": "Fruit Shop",
+  "description": "Offline sales, expense and stock manager for a fruit shop",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f0",
+  "theme_color": "#15803d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
