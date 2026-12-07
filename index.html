@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fruit Shop Manager</title>
+<style>
+:root{--g:#15803d;--g2:#14532d;--gl:#dcfce7;--o:#ea580c;--ol:#ffedd5;--r:#dc2626;--rl:#fee2e2;--b:#2563eb;--bl:#dbeafe;--bg:#f3f6f0;--c:#fff;--ink:#16281b;--mu:#68786c;--ln:#e4e9e0;--sh:0 1px 2px rgba(16,40,20,.06),0 6px 18px rgba(16,40,20,.07)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.35;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:inherit}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(160deg,#16a34a,#14532d);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 74px}
+header .shop{font-size:19px;font-weight:700}
+header .date{font-size:13px;opacity:.85;margin-top:2px}
+main{padding:0 14px;margin-top:-58px}
+.card{background:var(--c);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.h{font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.hero .lbl{font-size:13px;color:var(--mu)}
+.hero .big{font-size:38px;font-weight:800;letter-spacing:-.5px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:700}
+.up{background:var(--gl);color:var(--g)}.down{background:var(--rl);color:var(--r)}.flat{background:#eceff1;color:#546e7a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border-radius:14px;padding:12px;background:#f7faf5;border:1px solid var(--ln)}
+.mini .l{font-size:12px;color:var(--mu)}.mini .v{font-size:19px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.v.g{color:var(--g)}.v.r{color:var(--r)}.v.o{color:var(--o)}.v.b{color:var(--b)}
+.split{height:12px;border-radius:99px;background:var(--bl);overflow:hidden;display:flex;margin:10px 0 6px}
+.split i{display:block;height:100%;background:var(--g)}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.legend b{color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.ic.sale{background:var(--gl)}.ic.purchase{background:var(--bl)}.ic.expense{background:var(--rl)}.ic.income{background:var(--ol)}.ic.waste{background:#eceff1}
+.row .m{flex:1;min-width:0}.row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12.5px;color:var(--mu)}
+.amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.p{color:var(--g)}.amt.n{color:var(--r)}.amt.z{color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:18px 6px;font-size:14px}
+.warn{background:var(--ol);color:#9a3412;border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.warn button{margin-left:auto;background:var(--o);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);display:grid;grid-template-columns:1fr 1fr 78px 1fr 1fr;max-width:560px;margin:auto;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav .tab{padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--mu)}
+nav .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav .tab.on{color:var(--g)}
+nav .fab{width:60px;height:60px;border-radius:50%;background:var(--o);color:#fff;font-size:34px;line-height:1;margin:-24px auto 0;box-shadow:0 6px 16px rgba(234,88,12,.45);display:grid;place-items:center;border:4px solid var(--bg)}
+.scrim{position:fixed;inset:0;background:rgba(10,25,15,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:93vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:42px;height:5px;border-radius:9px;background:#d5dbd2;margin:4px auto 12px}
+.sheet h3{font-size:18px;margin-bottom:12px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.pill{padding:9px 14px;border-radius:99px;background:#eef2ec;font-weight:600;font-size:14px;white-space:nowrap;flex:none;border:1.5px solid transparent}
+.pill.on{background:var(--gl);color:var(--g2);border-color:var(--g)}
+.pill.s.on{background:var(--gl)}.pill.e.on{background:var(--rl);color:#991b1b;border-color:var(--r)}.pill.p.on{background:var(--bl);color:#1e40af;border-color:var(--b)}.pill.i.on{background:var(--ol);color:#9a3412;border-color:var(--o)}.pill.w.on{background:#eceff1;color:#37474f;border-color:#90a4ae}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin:10px 0 5px}
+.in{width:100%;padding:13px 14px;border:1.5px solid var(--ln);border-radius:13px;background:#fafcf9;font-size:17px;outline:none}
+.in:focus{border-color:var(--g);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;padding:15px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:16px;margin-top:14px}
+.btn.sec{background:#eef2ec;color:var(--ink);margin-top:8px}
+.btn.red{background:var(--r)}
+.btn.o{background:var(--o)}
+.btn:active{filter:brightness(.92)}
+.err{color:var(--r);font-size:13px;font-weight:600;margin-top:8px;min-height:16px}
+.stockrow .big{font-size:17px;font-weight:700}
+.low{color:var(--r)}
+.tag{font-size:11px;font-weight:700;background:var(--rl);color:var(--r);border-radius:6px;padding:2px 6px;margin-left:6px}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16281b;color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:8px 0;border-bottom:1px solid var(--ln)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:last-child,.tbl td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.note{font-size:12.5px;color:var(--mu);margin-top:6px}
+svg.chart text{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><div class="shop" id="hShop"></div><div class="date" id="hDate"></div></header>
+  <main id="main"></main>
+</div>
+<nav id="nav"></nav>
+<div id="root"></div>
+<div id="toast"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ============ Storage ============ */
+const LS = 'fruitshop-v1';
+const DEF_ITEMS = ['ആപ്പിൾ|kg','ഏത്തപ്പഴം|kg','ഓറഞ്ച്|kg','മുന്തിരി|kg','മാതളം|kg','മാങ്ങ|kg','കൈതച്ചക്ക|pcs','തണ്ണിമത്തൻ|pcs'];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function blank() {
+  return { v: 1, shop: 'എന്റെ പഴക്കട', lang: 'ml', lastBackup: null,
+    items: DEF_ITEMS.map(s => { const [name, unit] = s.split('|'); return { id: uid(), name, unit, price: 0, opening: 0, low: 5, hidden: false }; }),
+    tx: [] };
+}
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(LS)); if (d && Array.isArray(d.items) && Array.isArray(d.tx)) return d; } catch (e) {}
+  return blank();
+}
+let S = load();
+let memOnly = false;
+function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { memOnly = true; } }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+/* ============ i18n ============ */
+const D = {
+en: { home:'Home', stock:'Stock', report:'Report', settings:'Settings', todaySales:"Today's sales", cmpY:'than yesterday', cmpP:'than previous period', more:'more', less:'less', same:'Same as yesterday', noPrev:'No sales to compare', cash:'Cash', online:'Online', expenses:'Expenses', income:'Other income', profit:'Profit', cashInHand:'Cash in hand today', itemsSold:'Items sold', last7:'Last 7 days', todayEntries:"Today's entries", noEntries:'No entries yet. Tap + to add.', sale:'Sale', purchase:'Purchase', expense:'Expense', incomeT:'Income', waste:'Waste', date:'Date', item:'Item', other:'Other', qty:'Quantity', price:'Price per unit', total:'Total amount', cost:'Total cost', payment:'Payment', note:'Note', save:'Save', saveAdd:'Save & add another', cancel:'Cancel', del:'Delete', category:'Category', inStock:'In stock', soldToday:'Sold today', lowStock:'Low stock', addItem:'+ Add item', editItem:'Edit item', newItem:'New item', name:'Name', unit:'Unit', lowAlert:'Low-stock alert at', curStock:'Current stock', shopName:'Shop name', language:'Language', backup:'Backup & restore', exportB:'Save backup file', importB:'Restore from backup file', backupHint:'Share to Google Drive or save to your phone folder.', backupDue:'Take a backup to keep your data safe', backupNow:'Backup', shareImg:'Share as image', csv:'Download CSV', today:'Today', yesterday:'Yesterday', d7:'7 days', month:'This month', custom:'Custom', from:'From', to:'To', salesT:'Sales', purchases:'Purchases', otherExp:'Other expenses', confirmDel:'Delete this entry?', saved:'Saved', negStock:'Saved. Note: stock is now below zero', wipe:'Erase all data', wipeQ:'Erase ALL data from this phone? This cannot be undone. Take a backup first.', restoreQ:'Replace current data with this backup?', entriesWord:'entries', restored:'Restored', badFile:'This is not a valid backup file', about:'How to install', aboutTxt:'Open in Chrome → menu (⋮) → "Add to Home screen" / "Install app". It then works fully offline.', memWarn:'Phone storage blocked — data will be lost on close! Use a normal browser tab.', neededItem:'Choose an item', neededQty:'Enter quantity', neededAmt:'Enter amount', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'Wasted / spoiled', stockVal:'Stock', soldQ:'Sold', mostSold:'Best sellers', expBy:'Expenses by type', repFor:'Report', noData:'No data for this period', hideItem:'Remove item', itemUsed:'Item has entries, so it is hidden from lists.', cats:{rent:'Rent',salary:'Salary',transport:'Transport',power:'Electricity',packing:'Packing',other:'Other'}, drive:'Tip: choose "Drive" in the share list to save to Google Drive.', shared:'Done', fileSaved:'File saved to Downloads', price0:'Set prices in the Stock tab for faster entry' },
+ml: { home:'ഹോം', stock:'സ്റ്റോക്ക്', report:'റിപ്പോർട്ട്', settings:'സെറ്റിംഗ്സ്', todaySales:'ഇന്നത്തെ വിൽപ്പന', cmpY:'ഇന്നലത്തേക്കാൾ', cmpP:'മുൻ കാലയളവിനേക്കാൾ', more:'കൂടുതൽ', less:'കുറവ്', same:'ഇന്നലത്തെ അതേ വിൽപ്പന', noPrev:'താരതമ്യം ചെയ്യാൻ വിൽപ്പന ഇല്ല', cash:'ക്യാഷ്', online:'ഓൺലൈൻ', expenses:'ചിലവ്', income:'മറ്റ് വരവ്', profit:'ലാഭം', cashInHand:'ഇന്ന് കയ്യിലുള്ള ക്യാഷ്', itemsSold:'വിറ്റ സാധനങ്ങൾ', last7:'കഴിഞ്ഞ 7 ദിവസം', todayEntries:'ഇന്നത്തെ എൻട്രികൾ', noEntries:'എൻട്രികൾ ഒന്നുമില്ല. + അമർത്തി ചേർക്കുക.', sale:'വിൽപ്പന', purchase:'വാങ്ങൽ', expense:'ചിലവ്', incomeT:'വരവ്', waste:'കേടായത്', date:'തീയതി', item:'സാധനം', other:'മറ്റുള്ളവ', qty:'അളവ്', price:'ഒരു യൂണിറ്റിന്റെ വില', total:'ആകെ തുക', cost:'ആകെ ചിലവ്', payment:'പേയ്മെന്റ്', note:'കുറിപ്പ്', save:'സേവ് ചെയ്യുക', saveAdd:'സേവ് ചെയ്ത് അടുത്തത്', cancel:'റദ്ദാക്കുക', del:'ഡിലീറ്റ്', category:'വിഭാഗം', inStock:'സ്റ്റോക്കിൽ', soldToday:'ഇന്ന് വിറ്റത്', lowStock:'സ്റ്റോക്ക് കുറവ്', addItem:'+ സാധനം ചേർക്കുക', editItem:'സാധനം എഡിറ്റ്', newItem:'പുതിയ സാധനം', name:'പേര്', unit:'യൂണിറ്റ്', lowAlert:'ഇത്രയിൽ കുറഞ്ഞാൽ അറിയിക്കുക', curStock:'ഇപ്പോഴത്തെ സ്റ്റോക്ക്', shopName:'കടയുടെ പേര്', language:'ഭാഷ', backup:'ബാക്കപ്പ് & റീസ്റ്റോർ', exportB:'ബാക്കപ്പ് ഫയൽ സേവ് ചെയ്യുക', importB:'ബാക്കപ്പ് ഫയലിൽ നിന്ന് റീസ്റ്റോർ', backupHint:'ഗൂഗിൾ ഡ്രൈവിലേക്കോ ഫോണിലെ ഫോൾഡറിലേക്കോ സേവ് ചെയ്യാം.', backupDue:'ഡാറ്റ സുരക്ഷിതമാക്കാൻ ബാക്കപ്പ് എടുക്കൂ', backupNow:'ബാക്കപ്പ്', shareImg:'ഇമേജായി ഷെയർ ചെയ്യുക', csv:'CSV ഡൗൺലോഡ്', today:'ഇന്ന്', yesterday:'ഇന്നലെ', d7:'7 ദിവസം', month:'ഈ മാസം', custom:'തിരഞ്ഞെടുക്കുക', from:'മുതൽ', to:'വരെ', salesT:'വിൽപ്പന', purchases:'വാങ്ങിയത്', otherExp:'മറ്റ് ചിലവുകൾ', confirmDel:'ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യട്ടെ?', saved:'സേവ് ചെയ്തു', negStock:'സേവ് ചെയ്തു. ശ്രദ്ധിക്കുക: സ്റ്റോക്ക് പൂജ്യത്തിൽ താഴെയായി', wipe:'എല്ലാ ഡാറ്റയും മായ്ക്കുക', wipeQ:'ഈ ഫോണിലെ എല്ലാ ഡാറ്റയും മായ്ക്കട്ടെ? തിരിച്ചെടുക്കാൻ പറ്റില്ല. ആദ്യം ബാക്കപ്പ് എടുക്കുക.', restoreQ:'ഈ ബാക്കപ്പ് ഉപയോഗിച്ച് ഇപ്പോഴത്തെ ഡാറ്റ മാറ്റിസ്ഥാപിക്കട്ടെ?', entriesWord:'എൻട്രികൾ', restored:'റീസ്റ്റോർ ചെയ്തു', badFile:'ഇത് ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല', about:'ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം', aboutTxt:'ക്രോമിൽ തുറക്കുക → മെനു (⋮) → "Add to Home screen" / "Install app". പിന്നീട് ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.', memWarn:'ഫോൺ സ്റ്റോറേജ് ലഭ്യമല്ല — ക്ലോസ് ചെയ്താൽ ഡാറ്റ പോകും! സാധാരണ ബ്രൗസർ ടാബിൽ തുറക്കുക.', neededItem:'സാധനം തിരഞ്ഞെടുക്കുക', neededQty:'അളവ് നൽകുക', neededAmt:'തുക നൽകുക', unitKg:'kg', pcs:'pcs', dozen:'dozen', box:'box', wasteQ:'കേടായത് / നഷ്ടം', stockVal:'സ്റ്റോക്ക്', soldQ:'വിറ്റത്', mostSold:'കൂടുതൽ വിറ്റവ', expBy:'ചിലവ് വിഭാഗം തിരിച്ച്', repFor:'റിപ്പോർട്ട്', noData:'ഈ കാലയളവിൽ ഡാറ്റ ഇല്ല', hideItem:'സാധനം നീക്കം ചെയ്യുക', itemUsed:'ഈ സാധനത്തിന് എൻട്രികൾ ഉള്ളതിനാൽ ലിസ്റ്റിൽ നിന്ന് മറച്ചു.', cats:{rent:'വാടക',salary:'ശമ്പളം',transport:'വണ്ടിക്കൂലി',power:'കറണ്ട് ബിൽ',packing:'പാക്കിംഗ്',other:'മറ്റുള്ളവ'}, drive:'ടിപ്പ്: ഷെയർ ലിസ്റ്റിൽ "Drive" തിരഞ്ഞെടുത്താൽ ഗൂഗിൾ ഡ്രൈവിൽ സേവ് ആകും.', shared:'കഴിഞ്ഞു', fileSaved:'ഫയൽ ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു', price0:'വേഗത്തിൽ എൻട്രി ചെയ്യാൻ സ്റ്റോക്ക് ടാബിൽ വില സെറ്റ് ചെയ്യുക' }
+};
+const t = k => (D[S.lang] && D[S.lang][k]) || D.en[k] || k;
+const CATS = ['rent','salary','transport','power','packing','other'];
+const catName = c => (D[S.lang].cats && D[S.lang].cats[c]) || D.en.cats[c] || c;
+
+/* ============ Helpers ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round((+n || 0) * 100) / 100;
+const money = n => { n = r2(n); return (n < 0 ? '−' : '') + '₹' + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+const num = n => (+n || 0).toLocaleString('en-IN', { maximumFractionDigits: 3 });
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayStr = () => ymd(new Date());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const loc = () => S.lang === 'ml' ? 'ml-IN' : 'en-IN';
+const dLabel = s => new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short', year: 'numeric' }).format(parse(s));
+const wd = s => new Intl.DateTimeFormat(loc(), { weekday: S.lang === 'ml' ? 'narrow' : 'short' }).format(parse(s));
+const nowTime = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const itemById = id => S.items.find(i => i.id === id);
+const visItems = () => S.items.filter(i => !i.hidden);
+const kfmt = n => n >= 100000 ? (n / 100000).toFixed(1).replace('.0', '') + 'L' : n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(Math.round(n));
+let toastT;
+function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2400); }
+
+/* ============ Calculations ============ */
+function stockOf(it) {
+  let q = +it.opening || 0;
+  for (const x of S.tx) if (x.itemId === it.id) {
+    if (x.type === 'purchase') q += +x.qty; else if (x.type === 'sale' || x.type === 'waste') q -= +x.qty;
+  }
+  return Math.round(q * 1000) / 1000;
+}
+function stats(from, to) {
+  const o = { sales: 0, cash: 0, online: 0, purchase: 0, expense: 0, income: 0, cashNet: 0, count: 0, items: {}, exp: {}, waste: {} };
+  for (const x of S.tx) {
+    if (x.date < from || x.date > to) continue;
+    o.count++;
+    const a = +x.amount || 0, cash = x.pay !== 'online';
+    if (x.type === 'sale') {
+      o.sales += a; if (cash) { o.cash += a; o.cashNet += a; } else o.online += a;
+      if (x.itemId) { const k = o.items[x.itemId] || (o.items[x.itemId] = { id: x.itemId, qty: 0, amt: 0 }); k.qty += +x.qty; k.amt += a; }
+    } else if (x.type === 'income') { o.income += a; if (cash) o.cashNet += a; }
+    else if (x.type === 'purchase') { o.purchase += a; if (cash) o.cashNet -= a; o.exp.purchase = (o.exp.purchase || 0) + a; }
+    else if (x.type === 'expense') { o.expense += a; if (cash) o.cashNet -= a; const c = x.cat || 'other'; o.exp[c] = (o.exp[c] || 0) + a; }
+    else if (x.type === 'waste' && x.itemId) { o.waste[x.itemId] = (o.waste[x.itemId] || 0) + (+x.qty); }
+  }
+  o.spend = o.purchase + o.expense;
+  o.profit = o.sales + o.income - o.spend;
+  return o;
+}
+function cmpText(cur, prev, which) {
+  if (prev <= 0 && cur <= 0) return { cls: 'flat', txt: t('noPrev') };
+  if (prev <= 0) return { cls: 'up', txt: '▲ ' + t(which === 'y' ? 'cmpY' : 'cmpP') + ' +' + money(cur) };
+  const diff = cur - prev, pct = Math.abs(diff / prev * 100);
+  if (Math.abs(diff) < 0.005) return { cls: 'flat', txt: t('same') };
+  const p = (pct >= 10 ? Math.round(pct) : pct.toFixed(1)) + '% (' + money(Math.abs(diff)) + ')';
+  const w = t(diff > 0 ? 'more' : 'less'), c = t(which === 'y' ? 'cmpY' : 'cmpP');
+  const txt = S.lang === 'ml' ? `${diff > 0 ? '▲' : '▼'} ${c} ${p} ${w}` : `${diff > 0 ? '▲' : '▼'} ${p} ${w} ${c}`;
+  return { cls: diff > 0 ? 'up' : 'down', txt };
+}
+const stocked = i => (+i.opening || 0) !== 0 || stockOf(i) < 0 || S.tx.some(x => x.itemId === i.id && x.type === 'purchase');
+const lowItems = () => visItems().filter(i => stocked(i) && stockOf(i) <= (+i.low || 0));
+
+/* ============ UI state ============ */
+let view = 'home';
+let R = { range: 'today', from: todayStr(), to: todayStr() };
+function repDates() {
+  const td = todayStr();
+  if (R.range === 'today') return [td, td];
+  if (R.range === 'yesterday') { const y = addDays(td, -1); return [y, y]; }
+  if (R.range === 'd7') return [addDays(td, -6), td];
+  if (R.range === 'month') return [td.slice(0, 8) + '01', td];
+  let a = R.from, b = R.to; if (a > b) [a, b] = [b, a]; return [a, b];
+}
+
+/* ============ Render ============ */
+const ICON = {
+  home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  stock: '<svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  report: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  settings: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>'
+};
+const TYPE_ICON = { sale: '🛒', purchase: '📦', expense: '💸', income: '💰', waste: '🗑️' };
+
+function render() {
+  $('#hShop').textContent = S.shop || '🍎';
+  $('#hDate').textContent = new Intl.DateTimeFormat(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  document.documentElement.lang = S.lang;
+  $('#nav').innerHTML =
+    tab('home', 'home') + tab('stock', 'stock') +
+    '<button class="fab" data-act="add" data-type="sale" aria-label="Add">+</button>' +
+    tab('report', 'report') + tab('more', 'settings');
+  $('#main').innerHTML = view === 'home' ? vHome() : view === 'stock' ? vStock() : view === 'report' ? vReport() : vMore();
+  if (view === 'report') { const a = $('#rf'), b = $('#rt'); if (a) a.onchange = () => { R.from = a.value; render(); }; if (b) b.onchange = () => { R.to = b.value; render(); }; }
+  if (view === 'more') { const n = $('#shopname'); if (n) n.oninput = () => { S.shop = n.value; save(); $('#hShop').textContent = S.shop; }; }
+}
+function tab(v, key) { return `<button class="tab ${view === v ? 'on' : ''}" data-act="nav" data-v="${v}">${ICON[key]}<span>${t(key)}</span></button>`; }
+
+function entryRow(x) {
+  const it = x.itemId ? itemById(x.itemId) : null;
+  const title = x.type === 'expense' ? catName(x.cat || 'other') : it ? it.name : (x.note || t(x.type === 'income' ? 'incomeT' : 'other'));
+  let sub = [];
+  if (x.type === 'purchase' || x.type === 'sale' || x.type === 'waste') { if (it && x.qty) sub.push(num(x.qty) + ' ' + it.unit); }
+  if (x.type !== 'waste') sub.push(x.pay === 'online' ? t('online') : t('cash'));
+  sub.push(x.time || '');
+  if (x.note && (it || x.type === 'expense')) sub.push(x.note);
+  const sign = x.type === 'sale' || x.type === 'income' ? 'p' : x.type === 'waste' ? 'z' : 'n';
+  const amt = x.type === 'waste' ? t('waste') : (sign === 'p' ? '+' : '−') + money(x.amount);
+  return `<div class="row" data-act="tx" data-id="${x.id}"><div class="ic ${x.type}">${TYPE_ICON[x.type]}</div><div class="m"><div class="t">${esc(title)}</div><div class="s">${esc(sub.filter(Boolean).join(' · '))}</div></div><div class="amt ${sign}">${amt}</div></div>`;
+}
+
+function vHome() {
+  const td = todayStr(), yd = addDays(td, -1);
+  const a = stats(td, td), b = stats(yd, yd);
+  const c = cmpText(a.sales, b.sales, 'y');
+  const tot = a.cash + a.online, cp = tot ? Math.round(a.cash / tot * 100) : 0;
+  let h = '';
+  const due = !S.lastBackup || (Date.now() - S.lastBackup > 7 * 864e5);
+  if (memOnly) h += `<div class="warn">⚠️ ${t('memWarn')}</div>`;
+  else if (due && S.tx.length > 0) h += `<div class="warn">💾 ${t('backupDue')}<button data-act="export">${t('backupNow')}</button></div>`;
+  h += `<div class="card hero"><div class="lbl">${t('todaySales')}</div><div class="big">${money(a.sales)}</div><span class="chip ${c.cls}">${c.txt}</span>
+    <div class="split"><i style="width:${cp}%"></i></div>
+    <div class="legend"><span>${t('cash')} <b>${money(a.cash)}</b></span><span>${t('online')} <b>${money(a.online)}</b></span></div></div>`;
+  h += `<div class="card"><div class="grid">
+    <div class="mini"><div class="l">${t('expenses')}</div><div class="v r">${money(a.spend)}</div></div>
+    <div class="mini"><div class="l">${t('profit')}</div><div class="v ${a.profit >= 0 ? 'g' : 'r'}">${money(a.profit)}</div></div>
+    <div class="mini"><div class="l">${t('cashInHand')}</div><div class="v o">${money(a.cashNet)}</div></div>
+    <div class="mini"><div class="l">${t('income')}</div><div class="v b">${money(a.income)}</div></div></div></div>`;
+  h += `<div class="card"><div class="h">${t('last7')}</div>${chart7()}</div>`;
+  const sold = Object.values(a.items).sort((x, y) => y.amt - x.amt);
+  if (sold.length) h += `<div class="card"><div class="h">${t('itemsSold')}</div>${sold.map(s => { const it = itemById(s.id) || { name: '?', unit: '' }; return `<div class="row"><div class="m"><div class="t">${esc(it.name)}</div></div><div class="s">${num(s.qty)} ${esc(it.unit)}</div><div class="amt">${money(s.amt)}</div></div>`; }).join('')}</div>`;
+  const lows = lowItems();
+  if (lows.length) h += `<div class="card"><div class="h">⚠️ ${t('lowStock')}</div>${lows.map(i => `<div class="row"><div class="m"><div class="t">${esc(i.name)}</div></div><div class="amt low">${num(stockOf(i))} ${esc(i.unit)}</div></div>`).join('')}</div>`;
+  const list = S.tx.filter(x => x.date === td).sort((x, y) => y.created - x.created);
+  h += `<div class="card"><div class="h">${t('todayEntries')}</div>${list.length ? list.map(entryRow).join('') : `<div class="empty">${t('noEntries')}</div>`}</div>`;
+  return h;
+}
+function chart7() {
+  const td = todayStr(), days = [];
+  for (let i = 6; i >= 0; i--) { const d = addDays(td, -i); days.push({ d, v: stats(d, d).sales }); }
+  const max = Math.max(1, ...days.map(x => x.v));
+  const W = 320, H = 130, bw = 30, gap = (W - bw * 7) / 6;
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  days.forEach((x, i) => {
+    const hh = Math.max(x.v > 0 ? 3 : 0, x.v / max * 86), px = i * (bw + gap), y = 100 - hh, last = i === 6;
+    s += `<rect x="${px}" y="${y}" width="${bw}" height="${hh}" rx="6" fill="${last ? '#15803d' : '#bbf7d0'}"/>`;
+    if (x.v > 0) s += `<text x="${px + bw / 2}" y="${y - 5}" font-size="10" font-weight="700" text-anchor="middle" fill="#16281b">${kfmt(x.v)}</text>`;
+    s += `<text x="${px + bw / 2}" y="118" font-size="10.5" text-anchor="middle" fill="${last ? '#15803d' : '#68786c'}" font-weight="${last ? 700 : 500}">${esc(wd(x.d))}</text>`;
+  });
+  return s + '</svg>';
+}
+
+function vStock() {
+  const td = todayStr(), a = stats(td, td);
+  const items = visItems();
+  let h = `<div class="card"><div class="h">${t('stock')}</div>`;
+  if (!items.length) h += `<div class="empty">—</div>`;
+  h += items.map(i => {
+    const q = stockOf(i), low = stocked(i) && q <= (+i.low || 0), sold = a.items[i.id] ? a.items[i.id].qty : 0;
+    return `<div class="row stockrow" data-act="item" data-id="${i.id}"><div class="m"><div class="t">${esc(i.name)}${low ? `<span class="tag">${t('lowStock')}</span>` : ''}</div><div class="s">${t('soldToday')}: ${num(sold)} ${esc(i.unit)} · ${money(i.price)}/${esc(i.unit)}</div></div><div class="big ${low ? 'low' : ''}">${num(q)} <small style="font-weight:600;font-size:12px;color:var(--mu)">${esc(i.unit)}</small></div></div>`;
+  }).join('');
+  h += `<button class="btn o" data-act="newitem">${t('addItem')}</button>`;
+  if (items.length && items.every(i => !+i.price)) h += `<div class="note">💡 ${t('price0')}</div>`;
+  return h + '</div>';
+}
+
+function vReport() {
+  const [from, to] = repDates(), st = stats(from, to);
+  const days = diffDays(from, to) + 1, pv = stats(addDays(from, -days), addDays(from, -1));
+  const c = cmpText(st.sales, pv.sales, R.range === 'today' ? 'y' : 'p');
+  const chips = ['today', 'yesterday', 'd7', 'month', 'custom'].map(k => `<button class="pill ${R.range === k ? 'on' : ''}" data-act="range" data-r="${k}">${t(k)}</button>`).join('');
+  let h = `<div class="card"><div class="seg">${chips}</div>`;
+  if (R.range === 'custom') h += `<div class="two"><div><label class="f">${t('from')}</label><input id="rf" class="in" type="date" value="${R.from}"></div><div><label class="f">${t('to')}</label><input id="rt" class="in" type="date" value="${R.to}"></div></div>`;
+  h += `<div class="note" style="margin:0">${from === to ? dLabel(from) : dLabel(from) + ' – ' + dLabel(to)}</div></div>`;
+  const tot = st.cash + st.online, cp = tot ? Math.round(st.cash / tot * 100) : 0;
+  h += `<div class="card hero"><div class="lbl">${t('salesT')}</div><div class="big">${money(st.sales)}</div><span class="chip ${c.cls}">${c.txt}</span>
+   <div class="split"><i style="width:${cp}%"></i></div><div class="legend"><span>${t('cash')} <b>${money(st.cash)}</b></span><span>${t('online')} <b>${money(st.online)}</b></span></div></div>`;
+  h += `<div class="card"><div class="grid">
+    <div class="mini"><div class="l">${t('purchases')}</div><div class="v r">${money(st.purchase)}</div></div>
+    <div class="mini"><div class="l">${t('otherExp')}</div><div class="v r">${money(st.expense)}</div></div>
+    <div class="mini"><div class="l">${t('income')}</div><div class="v b">${money(st.income)}</div></div>
+    <div class="mini"><div class="l">${t('profit')}</div><div class="v ${st.profit >= 0 ? 'g' : 'r'}">${money(st.profit)}</div></div></div></div>`;
+  const sold = Object.values(st.items).sort((x, y) => y.amt - x.amt);
+  if (sold.length) h += `<div class="card"><div class="h">${t('itemsSold')}</div><table class="tbl">${sold.map(s => { const it = itemById(s.id) || { name: '?', unit: '' }; return `<tr><td>${esc(it.name)}</td><td>${num(s.qty)} ${esc(it.unit)}</td><td><b>${money(s.amt)}</b></td></tr>`; }).join('')}</table></div>`;
+  const ex = Object.entries(st.exp).sort((x, y) => y[1] - x[1]);
+  if (ex.length) h += `<div class="card"><div class="h">${t('expBy')}</div><table class="tbl">${ex.map(([k, v]) => `<tr><td>${k === 'purchase' ? t('purchases') : esc(catName(k))}</td><td></td><td><b>${money(v)}</b></td></tr>`).join('')}</table></div>`;
+  if (!st.count) h += `<div class="card"><div class="empty">${t('noData')}</div></div>`;
+  h += `<button class="btn" data-act="shareimg">🖼️ ${t('shareImg')}</button><button class="btn sec" data-act="csv">📄 ${t('csv')}</button>`;
+  return h;
+}
+
+function vMore() {
+  const lb = S.lastBackup ? new Intl.DateTimeFormat(loc(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(S.lastBackup)) : '—';
+  return `<div class="card"><label class="f" style="margin-top:0">${t('shopName')}</label><input id="shopname" class="in" value="${esc(S.shop)}">
+    <label class="f">${t('language')}</label><div class="seg" style="margin:0"><button class="pill ${S.lang === 'ml' ? 'on' : ''}" data-act="lang" data-l="ml">മലയാളം</button><button class="pill ${S.lang === 'en' ? 'on' : ''}" data-act="lang" data-l="en">English</button></div></div>
+   <div class="card"><div class="h">${t('backup')}</div><div class="note" style="margin:0 0 4px">${t('backupHint')}<br>${t('drive')}</div>
+    <button class="btn" data-act="export">💾 ${t('exportB')}</button><button class="btn sec" data-act="import">📂 ${t('importB')}</button>
+    <div class="note">⏱ ${lb} · ${S.tx.length} ${t('entriesWord')}</div></div>
+   <div class="card"><div class="h">${t('about')}</div><div class="note" style="margin:0">${t('aboutTxt')}</div></div>
+   <div class="card"><button class="btn red" style="margin:0" data-act="wipe">${t('wipe')}</button></div>`;
+}
+
+/* ============ Sheets ============ */
+function openSheet(html) { $('#root').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" id="sheet"><div class="grab"></div>${html}</div></div>`; }
+function closeSheet() { $('#root').innerHTML = ''; F = null; }
+function confirmBox(msg, yesLabel, cb, red) { CONFIRM = cb; openSheet(`<h3>${esc(msg)}</h3><button class="btn ${red ? 'red' : ''}" data-act="yes">${esc(yesLabel)}</button><button class="btn sec" data-act="close">${t('cancel')}</button>`); }
+let CONFIRM = null;
+
+/* ---- entry form ---- */
+let F = null;
+function newForm(type) { return { type, date: todayStr(), itemId: '', qty: '', price: '', amount: '', pay: 'cash', cat: 'transport', note: '', err: '' }; }
+function sync() {
+  if (!F) return;
+  const g = id => { const e = document.getElementById(id); return e ? e.value : null; };
+  const d = g('f_date'), q = g('f_qty'), p = g('f_price'), a = g('f_amt'), n = g('f_note');
+  if (d) F.date = d; if (q !== null) F.qty = q; if (p !== null) F.price = p; if (a !== null) F.amount = a; if (n !== null) F.note = n;
+}
+function entryHTML() {
+  const T = F.type, items = visItems(), it = itemById(F.itemId);
+  const types = [['sale', 's'], ['purchase', 'p'], ['expense', 'e'], ['income', 'i'], ['waste', 'w']];
+  let h = `<div class="seg">${types.map(([k, c]) => `<button class="pill ${c} ${T === k ? 'on' : ''}" data-act="etype" data-type="${k}">${TYPE_ICON[k]} ${t(k === 'income' ? 'incomeT' : k)}</button>`).join('')}</div>`;
+  h += `<label class="f" style="margin-top:0">${t('date')}</label><input class="in" type="date" id="f_date" value="${F.date}">`;
+  if (T === 'sale' || T === 'purchase' || T === 'waste') {
+    h += `<label class="f">${t('item')}</label><div class="seg" style="flex-wrap:wrap;overflow:visible">${items.map(i => `<button class="pill ${F.itemId === i.id ? 'on' : ''}" data-act="pick" data-id="${i.id}">${esc(i.name)}</button>`).join('')}${T === 'sale' ? `<button class="pill ${F.itemId === '' ? 'on' : ''}" data-act="pick" data-id="">${t('other')}</button>` : ''}</div>`;
+    if (it || T !== 'sale') {
+      const u = it ? it.unit : '';
+      if (it) h += `<div class="two"><div><label class="f" style="margin-top:0">${t('qty')} (${esc(u)})</label><input class="in" id="f_qty" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.qty)}" placeholder="0"></div>`
+        + (T === 'sale' ? `<div><label class="f" style="margin-top:0">${t('price')}</label><input class="in" id="f_price" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.price)}" placeholder="0"></div>` : '<div></div>') + '</div>';
+    }
+  }
+  if (T === 'expense') h += `<label class="f">${t('category')}</label><div class="seg" style="flex-wrap:wrap;overflow:visible">${CATS.map(c => `<button class="pill ${F.cat === c ? 'on' : ''}" data-act="cat" data-c="${c}">${catName(c)}</button>`).join('')}</div>`;
+  if (T !== 'waste') h += `<label class="f">${t(T === 'purchase' ? 'cost' : 'total')} (₹)</label><input class="in" id="f_amt" type="number" inputmode="decimal" step="any" min="0" value="${esc(F.amount)}" placeholder="0" style="font-size:22px;font-weight:700">`;
+  if (T !== 'waste') h += `<label class="f">${t('payment')}</label><div class="two"><button class="pill ${F.pay === 'cash' ? 'on' : ''}" data-act="pay" data-p="cash" style="text-align:center">💵 ${t('cash')}</button><button class="pill ${F.pay === 'online' ? 'on' : ''}" data-act="pay" data-p="online" style="text-align:center">📱 ${t('online')}</button></div>`;
+  h += `<label class="f">${t('note')}</label><input class="in" id="f_note" value="${esc(F.note)}" style="font-size:15px">`;
+  h += `<div class="err" id="f_err">${esc(F.err)}</div><button class="btn" data-act="saveE">${t('save')}</button><button class="btn sec" data-act="saveEN">${t('saveAdd')}</button>`;
+  return h;
+}
+function showEntry() { openSheet(entryHTML()); wireEntry(); }
+function wireEntry() {
+  const q = $('#f_qty'), p = $('#f_price'), a = $('#f_amt');
+  const calc = () => { if (F.type === 'sale' && q && p && a) { const v = (+q.value) * (+p.value); if (v > 0) a.value = r2(v); } };
+  if (q) q.oninput = calc; if (p) p.oninput = calc;
+}
+function saveEntry(again) {
+  sync();
+  const T = F.type, it = itemById(F.itemId), qty = +F.qty || 0, amt = +F.amount || 0;
+  let err = '';
+  if ((T === 'purchase' || T === 'waste') && !it) err = t('neededItem');
+  else if ((T === 'purchase' || T === 'waste' || (T === 'sale' && it)) && qty <= 0) err = t('neededQty');
+  else if (T !== 'waste' && amt <= 0) err = t('neededAmt');
+  if (err) { F.err = err; $('#f_err').textContent = err; return; }
+  const x = { id: uid(), date: F.date || todayStr(), time: nowTime(), type: T, itemId: it ? it.id : '', qty: it ? qty : 0, amount: T === 'waste' ? 0 : r2(amt), pay: T === 'waste' ? '' : F.pay, cat: T === 'expense' ? F.cat : '', note: F.note.trim(), created: Date.now() };
+  S.tx.push(x);
+  if (it && T === 'sale' && +F.price > 0 && +F.price !== +it.price && !it._asked) { /* keep item price manual */ }
+  save();
+  const neg = it && (T === 'sale' || T === 'waste') && stockOf(it) < 0;
+  if (again) { const keep = { type: T, date: F.date, pay: F.pay, cat: F.cat }; F = Object.assign(newForm(T), keep); showEntry(); }
+  else closeSheet();
+  toast(neg ? t('negStock') : '✓ ' + t('saved'));
+  render();
+}
+
+/* ---- item form ---- */
+let IF = null;
+function itemSheet(id) {
+  const it = id ? itemById(id) : null;
+  IF = { id: id || '', unit: it ? it.unit : 'kg' };
+  const units = ['kg', 'pcs', 'dozen', 'box'];
+  openSheet(`<h3>${t(it ? 'editItem' : 'newItem')}</h3>
+   <label class="f" style="margin-top:0">${t('name')}</label><input class="in" id="i_name" value="${esc(it ? it.name : '')}">
+   <label class="f">${t('unit')}</label><div class="seg" style="margin:0">${units.map(u => `<button class="pill ${IF.unit === u ? 'on' : ''}" data-act="unit" data-u="${u}">${u}</button>`).join('')}</div>
+   <div class="two"><div><label class="f">${t('price')} (₹)</label><input class="in" id="i_price" type="number" inputmode="decimal" step="any" min="0" value="${it ? it.price || '' : ''}"></div>
+   <div><label class="f">${t('curStock')}</label><input class="in" id="i_stock" type="number" inputmode="decimal" step="any" value="${it ? stockOf(it) : ''}"></div></div>
+   <label class="f">${t('lowAlert')}</label><input class="in" id="i_low" type="number" inputmode="decimal" step="any" min="0" value="${it ? it.low : 5}">
+   <div class="err" id="i_err"></div>
+   <button class="btn" data-act="saveItem">${t('save')}</button>${it ? `<button class="btn sec" data-act="delItem" style="color:var(--r)">${t('hideItem')}</button>` : ''}`);
+}
+function saveItem() {
+  const name = $('#i_name').value.trim();
+  if (!name) { $('#i_err').textContent = t('neededItem'); return; }
+  const price = +$('#i_price').value || 0, low = +$('#i_low').value || 0, want = +$('#i_stock').value || 0;
+  let it = IF.id ? itemById(IF.id) : null;
+  if (!it) { it = { id: uid(), name, unit: IF.unit, price, opening: 0, low, hidden: false }; S.items.push(it); }
+  Object.assign(it, { name, unit: IF.unit, price, low });
+  it.opening = 0; it.opening = Math.round((want - stockOf(it)) * 1000) / 1000;
+  save(); closeSheet(); render(); toast('✓ ' + t('saved'));
+}
+
+/* ============ Export / share ============ */
+async function shareOrDownload(blob, name, mime, title) {
+  const file = new File([blob], name, { type: mime });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return 'shared'; }
+  } catch (e) { if (e && e.name === 'AbortError') return 'abort'; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return 'download';
+}
+async function doExport() {
+  const blob = new Blob([JSON.stringify({ app: 'fruitshop', version: 1, exportedAt: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
+  const r = await shareOrDownload(blob, 'fruitshop-backup-' + todayStr() + '.json', 'application/json', 'Fruit shop backup');
+  if (r !== 'abort') { S.lastBackup = Date.now(); save(); toast(r === 'download' ? t('fileSaved') : t('shared')); render(); }
+}
+function importFile(f) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const j = JSON.parse(rd.result), d = j && j.data ? j.data : j;
+      if (!d || !Array.isArray(d.items) || !Array.isArray(d.tx)) throw 0;
+      confirmBox(t('restoreQ') + ' (' + d.tx.length + ' ' + t('entriesWord') + ')', t('importB'), () => { S = Object.assign(blank(), d); save(); closeSheet(); render(); toast('✓ ' + t('restored')); });
+    } catch (e) { toast(t('badFile')); }
+  };
+  rd.readAsText(f);
+}
+async function doCSV() {
+  const [from, to] = repDates();
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Date', 'Time', 'Type', 'Item', 'Qty', 'Unit', 'Amount', 'Payment', 'Category', 'Note']];
+  S.tx.filter(x => x.date >= from && x.date <= to).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).forEach(x => {
+    const it = itemById(x.itemId); rows.push([x.date, x.time, x.type, it ? it.name : '', x.qty || '', it ? it.unit : '', x.amount, x.pay, x.cat, x.note]);
+  });
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
+  const r = await shareOrDownload(blob, 'fruitshop-' + from + '_' + to + '.csv', 'text/csv', 'Fruit shop data');
+  if (r !== 'abort') toast(r === 'download' ? t('fileSaved') : t('shared'));
+}
+
+/* ---- Report image ---- */
+const FONT = '"Noto Sans Malayalam","Segoe UI",system-ui,-apple-system,Roboto,sans-serif';
+function paintReport(ctx, W, from, to, st, pv, c) {
+  const rr = (x, y, w, h, r, fill) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  const tx = (s, x, y, size, col, weight = 500, al = 'left', maxW) => { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = col; ctx.textAlign = al; let z = String(s); if (maxW) { while (z.length > 1 && ctx.measureText(z).width > maxW) z = z.slice(0, -1); if (z !== String(s)) z += '…'; } ctx.fillText(z, x, y); };
+  ctx.fillStyle = '#f3f6f0'; ctx.fillRect(0, 0, W, 6000);
+  const g = ctx.createLinearGradient(0, 0, W, 300); g.addColorStop(0, '#16a34a'); g.addColorStop(1, '#14532d');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 250);
+  tx('🍎 ' + (S.shop || ''), 56, 100, 52, '#fff', 800, 'left', W - 112);
+  tx((from === to ? dLabel(from) : dLabel(from) + ' – ' + dLabel(to)), 56, 160, 34, '#d1fae5', 500);
+  let y = 200;
+  rr(40, y, W - 80, 290, 30, '#fff');
+  tx(t('salesT'), 76, y + 62, 30, '#68786c', 600);
+  tx(money(st.sales), 76, y + 150, 86, '#16281b', 800);
+  const col = c.cls === 'up' ? '#15803d' : c.cls === 'down' ? '#dc2626' : '#546e7a', bgc = c.cls === 'up' ? '#dcfce7' : c.cls === 'down' ? '#fee2e2' : '#eceff1';
+  ctx.font = `700 29px ${FONT}`; const cw = Math.min(W - 152, ctx.measureText(c.txt).width + 44);
+  rr(76, y + 182, cw, 58, 29, bgc); tx(c.txt, 98, y + 222, 29, col, 700, 'left', cw - 40);
+  y += 330;
+  const tot = st.cash + st.online, cp = tot ? st.cash / tot : 0;
+  rr(40, y, W - 80, 170, 30, '#fff');
+  rr(76, y + 34, W - 152, 26, 13, '#dbeafe'); if (cp > 0) rr(76, y + 34, Math.max(26, (W - 152) * cp), 26, 13, '#15803d');
+  tx(t('cash') + '  ' + money(st.cash), 76, y + 125, 33, '#16281b', 700);
+  tx(t('online') + '  ' + money(st.online), W - 76, y + 125, 33, '#16281b', 700, 'right');
+  y += 210;
+  const cards = [[t('purchases'), st.purchase, '#dc2626'], [t('otherExp'), st.expense, '#dc2626'], [t('income'), st.income, '#2563eb'], [t('profit'), st.profit, st.profit >= 0 ? '#15803d' : '#dc2626']];
+  cards.forEach((k, i) => { const x = 40 + (i % 2) * ((W - 100) / 2 + 20), yy = y + Math.floor(i / 2) * 150, w = (W - 100) / 2; rr(x, yy, w, 130, 26, '#fff'); tx(k[0], x + 30, yy + 48, 26, '#68786c', 600, 'left', w - 60); tx(money(k[1]), x + 30, yy + 100, 42, k[2], 800, 'left', w - 60); });
+  y += 320;
+  const sold = Object.values(st.items).sort((a, b) => b.amt - a.amt).slice(0, 14);
+  const section = (title, rows) => {
+    if (!rows.length) return; const h = 100 + rows.length * 66;
+    rr(40, y, W - 80, h, 30, '#fff'); tx(title, 76, y + 62, 28, '#68786c', 700);
+    rows.forEach((r, i) => { const yy = y + 126 + i * 66; if (i) { ctx.fillStyle = '#e4e9e0'; ctx.fillRect(76, yy - 40, W - 152, 2); } tx(r[0], 76, yy, 31, '#16281b', 600, 'left', 420); tx(r[1], 640, yy, 28, '#68786c', 500, 'right'); tx(r[2], W - 76, yy, 31, '#16281b', 800, 'right'); });
+    y += h + 30;
+  };
+  section(t('itemsSold'), sold.map(s => { const it = itemById(s.id) || { name: '?', unit: '' }; return [it.name, num(s.qty) + ' ' + it.unit, money(s.amt)]; }));
+  section(t('expBy'), Object.entries(st.exp).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k === 'purchase' ? t('purchases') : catName(k), '', money(v)]));
+  const lows = lowItems().slice(0, 10);
+  section('⚠ ' + t('lowStock'), lows.map(i => [i.name, '', num(stockOf(i)) + ' ' + i.unit]));
+  tx(new Intl.DateTimeFormat(loc(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date()), W / 2, y + 40, 24, '#8a998d', 500, 'center');
+  return y + 80;
+}
+async function shareImage() {
+  const [from, to] = repDates(), st = stats(from, to), days = diffDays(from, to) + 1;
+  const pv = stats(addDays(from, -days), addDays(from, -1)), c = cmpText(st.sales, pv.sales, R.range === 'today' ? 'y' : 'p');
+  const W = 1080, dpr = 1;
+  let cv = document.createElement('canvas'); cv.width = W; cv.height = 6000;
+  const H = paintReport(cv.getContext('2d'), W, from, to, st, pv, c);
+  const out = document.createElement('canvas'); out.width = W * dpr; out.height = H * dpr;
+  const octx = out.getContext('2d'); octx.drawImage(cv, 0, 0, W, H, 0, 0, W, H);
+  const blob = await new Promise(res => out.toBlob(res, 'image/png'));
+  const r = await shareOrDownload(blob, 'fruitshop-report-' + from + (from === to ? '' : '_' + to) + '.png', 'image/png', S.shop);
+  if (r !== 'abort') toast(r === 'download' ? t('fileSaved') : t('shared'));
+}
+
+/* ============ Events ============ */
+const A = {
+  nav: d => { view = d.v; render(); window.scrollTo(0, 0); },
+  add: d => { F = newForm(d.type); showEntry(); },
+  etype: d => { sync(); F.type = d.type; F.err = ''; F.itemId = ''; F.qty = F.price = F.amount = ''; showEntry(); },
+  pick: d => { sync(); F.itemId = d.id; const it = itemById(d.id); if (F.type === 'sale' && it) { F.price = it.price ? String(it.price) : ''; F.amount = F.qty && it.price ? String(r2(+F.qty * it.price)) : F.amount; } F.err = ''; showEntry(); },
+  cat: d => { sync(); F.cat = d.c; showEntry(); },
+  pay: d => { sync(); F.pay = d.p; showEntry(); },
+  saveE: () => saveEntry(false), saveEN: () => saveEntry(true),
+  close: () => closeSheet(), scrim: (d, e) => { if (e.target.classList.contains('scrim')) closeSheet(); },
+  tx: d => {
+    const x = S.tx.find(z => z.id === d.id); if (!x) return; const it = itemById(x.itemId);
+    openSheet(`<h3>${TYPE_ICON[x.type]} ${t(x.type === 'income' ? 'incomeT' : x.type)}</h3><div class="note" style="font-size:15px;color:var(--ink);line-height:1.8">${dLabel(x.date)} · ${esc(x.time || '')}<br>${it ? esc(it.name) + ' — ' + num(x.qty) + ' ' + esc(it.unit) + '<br>' : ''}${x.type === 'expense' ? esc(catName(x.cat)) + '<br>' : ''}${x.type !== 'waste' ? '<b>' + money(x.amount) + '</b> · ' + (x.pay === 'online' ? t('online') : t('cash')) : ''}${x.note ? '<br>' + esc(x.note) : ''}</div>
+     <button class="btn red" data-act="delTx" data-id="${x.id}">${t('del')}</button><button class="btn sec" data-act="close">${t('cancel')}</button>`);
+  },
+  delTx: d => confirmBox(t('confirmDel'), t('del'), () => { S.tx = S.tx.filter(z => z.id !== d.id); save(); closeSheet(); render(); toast('✓'); }, true),
+  yes: () => { const f = CONFIRM; CONFIRM = null; if (f) f(); },
+  item: d => itemSheet(d.id), newitem: () => itemSheet(''),
+  unit: d => { IF.unit = d.u; document.querySelectorAll('[data-act=unit]').forEach(b => b.classList.toggle('on', b.dataset.u === d.u)); },
+  saveItem: () => saveItem(),
+  delItem: () => { const it = itemById(IF.id); if (!it) return; const used = S.tx.some(x => x.itemId === it.id); if (used) { it.hidden = true; toast(t('itemUsed')); } else S.items = S.items.filter(z => z.id !== it.id); save(); closeSheet(); render(); },
+  range: d => { R.range = d.r; render(); },
+  shareimg: () => shareImage(), csv: () => doCSV(), export: () => doExport(), import: () => $('#file').click(),
+  lang: d => { S.lang = d.l; save(); render(); },
+  wipe: () => confirmBox(t('wipeQ'), t('wipe'), () => { S = blank(); save(); closeSheet(); view = 'home'; render(); }, true)
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const f = A[b.dataset.act]; if (f) f(b.dataset, e);
+});
+$('#file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
+
+render();
+setInterval(() => { if (!$('#root').firstChild && view === 'home') render(); }, 60000);
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
